@@ -28,7 +28,7 @@ export default function findItemDelimitationItemAndSetElementLength (byteStream,
         const itemDelimiterLength = byteStream.readUint32(); // the length
 
         if (itemDelimiterLength !== 0) {
-          byteStream.warnings(`encountered non zero length following item delimiter at position ${byteStream.position - 4} while reading element of undefined length with tag ${element.tag}`);
+          byteStream.warnings.push(`encountered non zero length following item delimiter at position ${byteStream.position - 4} while reading element of undefined length with tag ${element.tag}`);
         }
 
         element.length = byteStream.position - element.dataOffset;
